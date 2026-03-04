@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Melao de Elena y Marino</title>
+    <!-- Importamos una fuente similar a la de los logos dulces (Redressed o similar) -->
+    <link href="https://fonts.googleapis.com/css2?family=Redressed&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Colores extraídos de la descripción del logo */
+            --color-rosa-principal: #E91E63; /* Rosado fuerte */
+            --color-rosa-claro: #F8BBD0;     /* Rosado suave para fondos */
+            --color-texto: #333333;
+            --color-blanco: #ffffff;
+            --color-oro: #FFD700;            /* Color típico del melao */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--color-rosa-claro);
+            color: var(--color-texto);
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        /* --- ESTILOS DEL LOGO Y MARCOS ONDULADOS --- */
+        /* Esta clase crea el borde festoneado/ondulado exacto */
+        .marco-ondulado {
+            position: relative;
+            background-color: var(--color-blanco);
+            padding: 15px;
+            /* Usamos un SVG en base64 para crear el borde festoneado exacto sin imágenes externas */
+            border: 4px solid transparent;
+            border-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10,10 Q25,0 40,10 T70,10 T100,10' stroke='%23E91E63' stroke-width='4' fill='none'/%3E%3Cpath d='M10,90 Q25,100 40,90 T70,90 T100,90' stroke='%23E91E63' stroke-width='4' fill='none'/%3E%3Cpath d='M10,10 L10,90' stroke='%23E91E63' stroke-width='4' fill='none'/%3E%3Cpath d='M100,10 L100,90' stroke='%23E91E63' stroke-width='4' fill='none'/%3E%3C/svg%3E") 30 stretch;
+            /* Truco visual para simular el festoneado con CSS puro si el border-image falla en algunos navegadores */
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            max-width: 90%;
+        }
+
+        /* --- HEADER Y LOGO --- */
+        header {
+            padding: 40px 20px;
+            background-color: var(--color-blanco);
+            border-bottom: 5px solid var(--color-rosa-principal);
+        }
+
+        .logo-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Simulación del Logo usando CSS y Texto */
+        .logo-text {
+            font-family: 'Redressed', cursive; /* Fuente estilo manuscrito */
+            font-size: 3.5rem;
+            color: var(--color-rosa-principal);
+            text-shadow: 2px 2px 0px var(--color-oro);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .logo-subtext {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            color: var(--color-texto);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: var(--color-rosa-principal);
+            font-weight: bold;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* --- SECCIÓN DE PRODUCTOS --- */
+        .productos-section {
+            padding: 40px 20px;
+        }
+
+        .grid-productos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .producto-card {
+            background: var(--color-blanco);
+            padding: 10px;
+            /* Marco ondulados para las imágenes */
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            border: 3px solid var(--color-rosa-principal);
+            width: 300px;
+            transition: transform 0.3s ease;
+        }
+
+        .producto-card:hover {
+            transform: scale(1.02);
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px 10px 20px 10px; /* Ajuste interno para que la foto no se vea cuadrada */
+        }
+
+        .producto-titulo {
+            font-family: 'Redressed', cursive;
+            color: var(--color-rosa-principal);
+            font-size: 1.8rem;
+            margin: 15px 0 5px 0;
+        }
+
+        .producto-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- INFORMACIÓN (HORARIO Y UBICACIÓN) --- */
+        .info-section {
+            background-color: var(--color-blanco);
+            padding: 40px 20px;
+            margin: 40px 0;
+            border-radius: 20px;
+            border: 2px dashed var(--color-rosa-principal);
+        }
+
+        .info-box {
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: var(--color-rosa-principal);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* --- BOTÓN WHATSAPP --- */
+        .whatsapp-container {
+            margin-top: 40px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: background-color 0.3s, transform 0.2s;
+            border: 3px solid white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+        }
+
+        .btn-icon {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 600px) {
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            .producto-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <!-- Simulación visual del Logo -->
+            <div class="marco-ondulado" style="display: inline-block;">
+                <span class="logo-text">El Melao de</span><br>
+                <span class="logo-text">Elena y Marino</span>
+            </div>
+        </div>
+        
+        <div class="tagline">
+            ¡Donde la tentación es dulce!
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección de Productos -->
+        <section class="productos-section">
+            <h2 style="color: var(--color-rosa-principal); font-family: 'Redressed'; font-size: 2.5rem; margin-bottom: 20px;">Nuestros Sabores</h2>
+            
+            <div class="grid-productos">
+                <!-- Producto 1 -->
+                <div class="producto-card">
+                    <img src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?q=80&w=600&auto=format&fit=crop" alt="Melao Tradicional" class="producto-img">
+                    <h3 class="producto-titulo">Melao Tradicional</h3>
+                    <p class="producto-desc">El clásico sabor a panela y especias.</p>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="producto-card">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=80&w=600&auto=format&fit=crop" alt="Melao de Coco" class="producto-img">
+                    <h3 class="producto-titulo">Melao de Coco</h3>
+                    <p class="producto-desc">Dulce y cremoso con trozos de coco.</p>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="producto-card">
+                    <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=600&auto=format&fit=crop" alt="Melao de Guayaba" class="producto-img">
+                    <h3 class="producto-titulo">Melao de Guayaba</h3>
+                    <p class="producto-desc">La combinación perfecta de frutas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Información de Contacto -->
+        <section class="info-section">
+            <div class="info-box">
+                <h3>🕒 Horario de Atención</h3>
+                <p>Lunes a Domingo</p>
+                <p>8:00 a.m. – 8:00 p.m.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>📍 Ubicación</h3>
+                <p>Calle Puente Blanco, No. 22A</p>
+                <p>Los Libertadores, Los Alcarrizos</p>
+                <p>República Dominicana</p>
+            </div>
+        </section>
+
+        <!-- Botón de WhatsApp -->
+        <div class="whatsapp-container">
+            <a href="https://wa.me/18297950756?text=Hola,%20quiero%20hacer%20un%20pedido" class="btn-whatsapp" target="_blank">
+                <span class="btn-icon">💬</span>
+                Hacer Pedido
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>
